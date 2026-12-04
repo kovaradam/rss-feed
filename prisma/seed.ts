@@ -1,8 +1,6 @@
-import { PrismaClient } from "../app/__generated__/prisma/client";
+import { prisma } from "~/db.server";
 import { SERVER_ENV } from "~/env.server";
 import { createUser } from "~/models/user.server";
-
-const prisma = new PrismaClient();
 
 async function seed() {
   const userEmail = "rachel@remix.run";

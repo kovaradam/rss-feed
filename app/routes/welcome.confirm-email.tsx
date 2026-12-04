@@ -25,7 +25,7 @@ export async function action({ request }: Route.ActionArgs) {
   return { mail: mailResult };
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
+export async function loader({ request, url }: Route.LoaderArgs) {
   const userId = await requireUserId(request);
   const user = await getUserById(userId, {
     emailRequest: { select: { email: true, id: true } },
@@ -36,7 +36,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     !user?.emailRequest &&
     // while confirming in otl, this will be fired sooner than redirect from
     // nested route, so do not redirect if this is not leaf route
-    new URL(request.url).pathname === href("/welcome/confirm-email")
+    url.pathname === href("/welcome/confirm-email")
   ) {
     throw redirect("/");
   }

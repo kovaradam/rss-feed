@@ -23,10 +23,10 @@ import { SpinTransition } from "~/components/animations/SpinTransition";
 import { useOptimisticItems } from "~/data/useOptimisticItmes";
 import { MainSection } from "~/components/MainSection";
 
-export const meta = ({ data }: Route.MetaArgs) => {
+export const meta = ({ loaderData }: Route.MetaArgs) => {
   return [
     {
-      title: createTitle(data?.collection?.title ?? "Collection feed"),
+      title: createTitle(loaderData?.collection?.title ?? "Collection feed"),
     },
   ];
 };

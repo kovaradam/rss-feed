@@ -1,4 +1,4 @@
-import { CheckCircleIcon, PlusIcon } from "@heroicons/react/outline";
+import { PlusIcon } from "@heroicons/react/outline";
 import { Form, Link, useNavigation, redirect, href } from "react-router";
 import React from "react";
 import { UseAppTitle } from "~/components/AppTitle";
@@ -23,10 +23,10 @@ import clsx from "clsx";
 import { Input } from "~/components/Input";
 import { MainSection } from "~/components/MainSection";
 
-export const meta = ({ data }: Route.MetaArgs) => {
+export const meta = ({ loaderData }: Route.MetaArgs) => {
   return [
     {
-      title: createTitle(data?.title ?? ""),
+      title: createTitle(loaderData?.title ?? ""),
     },
   ];
 };
@@ -238,13 +238,12 @@ export default function NewChannelPage({
           <>
             <hr className="border-dashed dark:border-slate-600" />
             <h4 className="text-lg text-slate-500 dark:text-slate-400">
-              There are multiple channels available from{" "}
+              There are {feedsResponse.feeds.length} channels available on{" "}
               <Href href={feedsResponse.inputUrl.href} className="">
                 {feedsResponse.inputUrl.hostname}
               </Href>
               :
             </h4>
-            <hr className="border-dashed dark:border-slate-600" />
             <List>
               {feedsResponse.feeds.map((channel) => (
                 <li
@@ -266,10 +265,9 @@ export default function NewChannelPage({
                         to={href("/channels/:channelId", {
                           channelId: channel.channelId,
                         })}
-                        className="flex h-fit gap-1 text-slate-700 hover:underline dark:text-slate-400"
+                        className="flex h-fit gap-1 text-slate-700 underline underline-offset-4 hover:no-underline dark:text-slate-400"
                       >
-                        <CheckCircleIcon className="w-4 min-w-4" />
-                        Saved
+                        Saved channel
                       </Link>
                     ) : (
                       <Form method={"POST"}>

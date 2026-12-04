@@ -43,7 +43,7 @@ export function useMatchesData(
     [matchingRoutes, id],
   );
 
-  return route?.data as Record<string, unknown>;
+  return route?.loaderData as Record<string, unknown>;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -72,7 +72,7 @@ export function createMeta(metaFunction?: MetaFunction): MetaFunction {
   return (metaArgs) => {
     const meta = metaFunction?.(metaArgs);
     const title =
-      (metaArgs.data as Record<"title", string>)?.title ??
+      (metaArgs.loaderData as Record<"title", string>)?.title ??
       (
         meta?.find((entry) => Object.keys(entry).includes("title")) as Record<
           "title",

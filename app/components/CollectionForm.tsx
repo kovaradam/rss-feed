@@ -1,4 +1,4 @@
-import type { Collection } from "~/__generated__/prisma/client";
+import type { Collection } from "~/__generated__/prisma/client/client";
 import {
   Form,
   href,

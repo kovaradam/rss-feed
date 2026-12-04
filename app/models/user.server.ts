@@ -5,7 +5,7 @@ import type {
   Prisma,
   User,
   WebAuthnCredential,
-} from "~/__generated__/prisma/client";
+} from "~/__generated__/prisma/client/client";
 import bcrypt from "bcryptjs";
 import invariant from "tiny-invariant";
 
@@ -18,7 +18,7 @@ import {
 import { createTtl } from "~/utils.server";
 import { sendConfirmEmail, sendPasswordResetEmail } from "./user.mail.server";
 
-export type { User } from "~/__generated__/prisma/client";
+export type { User } from "~/__generated__/prisma/client/client";
 
 type PasskeyRegistration =
   Required<VerifiedRegistrationResponse>["registrationInfo"];

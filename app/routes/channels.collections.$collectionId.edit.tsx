@@ -30,10 +30,12 @@ const fieldNames = enumerate([
 
 type FieldName = keyof typeof fieldNames;
 
-export const meta = ({ data }: Route.MetaArgs) => {
+export const meta = ({ loaderData }: Route.MetaArgs) => {
   return [
     {
-      title: createTitle(`Edit ${data?.defaultValue?.title ?? "Collection"}`),
+      title: createTitle(
+        `Edit ${loaderData?.defaultValue?.title ?? "Collection"}`,
+      ),
     },
   ];
 };

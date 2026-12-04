@@ -49,9 +49,7 @@ WORKDIR /myapp
 
 COPY --from=production-deps /myapp/node_modules /myapp/node_modules
 
-COPY --from=build /myapp/node_modules/.prisma /myapp/node_modules/.prisma
-
-# Add generated client for prisma query engine
+# Add generated prisma client
 COPY --from=build /myapp/app/__generated__/prisma/client /myapp/app/__generated__/prisma/client
 
 COPY --from=build /myapp/build /myapp/build
@@ -59,5 +57,6 @@ COPY --from=build /myapp/public /myapp/public
 COPY --from=build /myapp/package.json /myapp/package.json
 COPY --from=build /myapp/start.sh /myapp/start.sh
 COPY --from=build /myapp/prisma /myapp/prisma
+COPY --from=build /myapp/prisma.config.ts /myapp/prisma.config.ts
 
 ENTRYPOINT [ "./start.sh" ]

@@ -79,10 +79,10 @@ export async function getChannelsFromUrl(
       if (!r.ok) {
         return null;
       }
+
       return (await r.json()) as RssFeedListResponse;
     })
     .catch(() => null);
-
   return response?.feeds ?? null;
 }
 

@@ -6,7 +6,7 @@ import { mapValue } from "./utils/map-value";
 import { SERVER_ENV } from "./env.server";
 import { safeRedirect } from "./utils";
 import { prisma } from "./db.server";
-import { Prisma } from "~/__generated__/prisma/client";
+import { Prisma } from "~/__generated__/prisma/client/client";
 import { createTtl } from "./utils.server";
 
 const sessionStorage = createCookieSessionStorage({
@@ -80,9 +80,26 @@ export async function getUser<T extends Prisma.UserSelect>(
   throw await logout(request);
 }
 
+/**
+ * Since React Router v8, `request.url` is passed through untouched, so for
+ * data requests it contains the `.data` suffix and internal search params.
+ * This maps it back to the URL of the document the user is on.
+ */
+function getDocumentUrl(request: Request) {
+  const url = new URL(request.url);
+  if (url.pathname.endsWith(".data")) {
+    url.pathname = url.pathname
+      .replace(/\/_\.data$/, "/")
+      .replace(/\.data$/, "");
+    url.searchParams.delete("_routes");
+    url.searchParams.delete("index");
+  }
+  return url;
+}
+
 export async function requireUserId(
   request: Request,
-  redirectTo: string = mapValue(new URL(request.url))(
+  redirectTo: string = mapValue(getDocumentUrl(request))(
     (url) => url.pathname + url.search + url.hash,
   ),
 ) {

@@ -43,10 +43,10 @@ const fieldNames = enumerate([
   "action",
 ]);
 
-export const meta = ({ data }: Route.MetaArgs) => {
+export const meta = ({ loaderData }: Route.MetaArgs) => {
   return [
     {
-      title: createTitle(`Edit ${data?.channel?.title ?? "channel"}`),
+      title: createTitle(`Edit ${loaderData?.channel?.title ?? "channel"}`),
     },
   ];
 };

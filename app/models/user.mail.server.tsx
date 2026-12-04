@@ -1,4 +1,7 @@
-import { EmailRequest, PasswordReset } from "~/__generated__/prisma/client";
+import {
+  EmailRequest,
+  PasswordReset,
+} from "~/__generated__/prisma/client/client";
 import { SERVER_ENV } from "~/env.server";
 import { MailService } from "./mail.server";
 import { renderToString } from "react-dom/server";

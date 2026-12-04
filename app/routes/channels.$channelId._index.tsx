@@ -1,4 +1,4 @@
-import type { Channel, Item } from "~/__generated__/prisma/client";
+import type { Channel, Item } from "~/__generated__/prisma/client/client";
 import {
   redirect,
   Form,
@@ -45,10 +45,10 @@ import { useSound } from "~/utils/use-sound";
 import type { Route } from "./+types/channels.$channelId._index";
 import { MainSection } from "~/components/MainSection";
 
-export const meta = ({ data }: Route.MetaArgs) => {
+export const meta = ({ loaderData }: Route.MetaArgs) => {
   return [
     {
-      title: createTitle(data?.channel?.title ?? "Channel"),
+      title: createTitle(loaderData?.channel?.title ?? "Channel"),
     },
   ];
 };
