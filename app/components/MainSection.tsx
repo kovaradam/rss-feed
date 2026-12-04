@@ -3,9 +3,10 @@ import React from "react";
 
 interface Props extends React.ComponentProps<"section"> {
   aside?: React.ReactNode;
+  asideClassName?: string;
 }
 
-export function MainSection({ aside, ...props }: Props) {
+export function MainSection({ aside, asideClassName, ...props }: Props) {
   return (
     <AsideOutletContext.Provider value={aside}>
       <div className="flex">
@@ -16,7 +17,9 @@ export function MainSection({ aside, ...props }: Props) {
             props.className,
           )}
         />
-        <aside className="w-64 pl-4 max-sm:hidden">{aside}</aside>
+        <aside className={clsx("w-64 pl-4 max-sm:hidden", asideClassName)}>
+          {aside}
+        </aside>
       </div>
     </AsideOutletContext.Provider>
   );

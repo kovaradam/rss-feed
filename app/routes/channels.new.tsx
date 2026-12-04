@@ -194,7 +194,7 @@ export default function NewChannelPage({
   );
 
   return (
-    <MainSection className="max-w-xl">
+    <MainSection className="max-w-xl" asideClassName="hidden">
       <UseAppTitle default />
       <PageHeader>
         <PageHeading>{loaderData.title}</PageHeading>

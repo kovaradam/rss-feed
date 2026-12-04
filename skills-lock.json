@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "react-router": {
+      "commit": "1cfce6b5f69139ae196e77af90932aea779962d4",
+      "computedHash": "06bbe1a320650078d6ad064c38ebe71589bde0775fe2d4417c38929a198c4d60",
+      "skillPath": ".agents/skills/react-router/SKILL.md",
+      "source": "remix-run/react-router",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
