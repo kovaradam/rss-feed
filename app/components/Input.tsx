@@ -12,8 +12,9 @@ type Error<T> = T extends string
     }
   : { key: string; content: T };
 
-interface Props<T extends readonly React.ReactNode[]>
-  extends React.ComponentProps<"input"> {
+interface Props<
+  T extends readonly React.ReactNode[],
+> extends React.ComponentProps<"input"> {
   formLabel?: React.ReactNode;
   formLabelEndSlot?: React.ReactNode;
   errors?: { [K in keyof T]: Error<T[K]> };

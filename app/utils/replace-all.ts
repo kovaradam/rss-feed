@@ -5,7 +5,7 @@ export function replaceAll(input: string, toReplace: string, toAdd: string) {
 
   let result = "";
 
-  for (let i = 0; i + toReplace.length <= input.length; ) {
+  for (let i = 0; i + toReplace.length <= input.length;) {
     if (input.slice(i, i + toReplace.length) === toReplace) {
       result += toAdd;
       i += toReplace.length;
