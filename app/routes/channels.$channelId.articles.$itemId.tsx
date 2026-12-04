@@ -234,7 +234,7 @@ export default function ItemDetailPage({ loaderData }: Route.ComponentProps) {
                 className={styles.input}
                 maxLength={1000}
               />
-              <Button className="max-h-8 md:self-end">Add quote</Button>
+              <Button className="max-h-8 md:self-end">Add</Button>
             </div>
           )}
         </WithFormLabel>
